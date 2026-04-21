@@ -3,461 +3,750 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>一般社団法人アジア人材養成機構 | ミャンマー人材紹介・登録支援機関</title>
-  <meta name="description" content="日本語を話せるミャンマー人材を紹介料無料でご紹介。登録支援機関として入国から定着まで一貫サポートいたします。茨城県土浦市。">
-  <meta name="keywords" content="ミャンマー,人材紹介,特定技能,登録支援機関,外国人採用,介護,製造業,茨城">
-  <meta property="og:title" content="一般社団法人アジア人材養成機構">
-  <meta property="og:description" content="日本語を話せるミャンマー人材を紹介料無料でご紹介。登録支援機関として入国から定着まで一貫サポート。">
-  <meta property="og:type" content="website">
+  <title>一般社団法人アジア人材養成機構 | 特定技能・ミャンマー人材紹介</title>
+  <meta name="description" content="一般社団法人アジア人材養成機構は、日本語を話せるミャンマー人材の紹介を紹介料無料で行う登録支援機関です。介護・製造・外食・宿泊など幅広い業種に対応。茨城県土浦市。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ========== HEADER ========== -->
+  <!-- ================================================================
+       HEADER / グローバルナビゲーション
+       白背景・ダークテキスト
+       ================================================================ -->
   <header class="header" id="header">
     <div class="container header__inner">
-      <a href="#" class="header__logo">
-        <span class="header__logo-main">アジア人材養成機構</span>
-        <span class="header__logo-sub">一般社団法人</span>
+
+      <a href="#top" class="header__logo">
+        <div class="header__logo-emblem" aria-hidden="true">AMO</div>
+        <div class="header__logo-text">
+          <span class="header__logo-main">アジア人材養成機構</span>
+          <span class="header__logo-sub">一般社団法人</span>
+        </div>
       </a>
-      <button class="header__menu-btn" id="menuBtn" aria-label="メニュー">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="header__nav" id="navMenu">
+
+      <nav class="header__nav" id="globalNav" aria-label="グローバルナビゲーション">
         <ul class="header__nav-list">
-          <li><a href="#about">法人概要</a></li>
-          <li><a href="#strengths">強み</a></li>
-          <li><a href="#services">事業内容</a></li>
-          <li><a href="#industries">対応分野</a></li>
-          <li><a href="#flow">受入れの流れ</a></li>
-          <li><a href="#faq">よくある質問</a></li>
-          <li><a href="#contact" class="header__nav-cta">お問い合わせ</a></li>
+          <li><a class="header__nav-link" href="#strengths">3つの強み</a></li>
+          <li><a class="header__nav-link" href="#industries">対応業種</a></li>
+          <li><a class="header__nav-link" href="#service-flow">ご利用の流れ</a></li>
+          <li><a class="header__nav-link" href="#tokutei">特定技能</a></li>
+          <li><a class="header__nav-link" href="#faq">FAQ</a></li>
+          <li><a class="header__nav-link" href="#about">会社概要</a></li>
+          <li><a class="header__nav-cta" href="#contact">お問い合わせ</a></li>
         </ul>
       </nav>
+
+      <button class="header__hamburger" id="hamburger"
+        aria-label="メニューを開く" aria-expanded="false" aria-controls="globalNav">
+        <span></span><span></span><span></span>
+      </button>
+
     </div>
   </header>
 
   <main>
 
-    <!-- ========== HERO ========== -->
-    <section class="hero" id="hero">
-      <div class="hero__overlay"></div>
-      <div class="container hero__content">
-        <p class="hero__lead">紹介料無料</p>
-        <h1 class="hero__title">日本語を話せる<br>ミャンマー人材を、貴社へ。</h1>
-        <p class="hero__subtitle">ミャンマーの日本語学校と直接提携。<br class="sp-only">即戦力となる人材を、紹介料無料でご紹介いたします。</p>
-        <div class="hero__actions">
-          <a href="#contact" class="btn btn--primary">お問い合わせ</a>
-          <a href="#flow" class="btn btn--outline">受入れの流れを見る</a>
-        </div>
+    <!-- ================================================================
+         HERO セクション
+         左: テキスト / 右: CSS抽象ビジュアル の分割レイアウト
+         ================================================================ -->
+    <section class="hero" id="top">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__bg-gradient"></div>
+        <div class="hero__bg-grid"></div>
       </div>
-      <div class="hero__scroll">
-        <span>Scroll</span>
+
+      <div class="container hero__layout">
+
+        <!-- 左: テキストコンテンツ -->
+        <div class="hero__content">
+          <div class="hero__badge">
+            <span aria-hidden="true">★</span>紹介料 完全無料
+          </div>
+          <h1 class="hero__headline">
+            日本語を話せる<br>
+            ミャンマー人材を、<br>
+            <em class="hero__accent">貴社へ。</em>
+          </h1>
+          <p class="hero__subline">
+            茨城発・全国対応。介護・製造・外食など幅広い業種への特定技能外国人の紹介と、入社後の登録支援まで一貫サポート。
+          </p>
+          <div class="hero__cta-group">
+            <a href="#contact" class="btn btn--primary btn--lg">
+              無料でご相談する <span aria-hidden="true">→</span>
+            </a>
+            <a href="#service-flow" class="btn btn--ghost btn--lg">
+              ご利用の流れを見る
+            </a>
+          </div>
+          <ul class="hero__trust" aria-label="信頼ポイント">
+            <li><span aria-hidden="true">✓</span> 企業様の紹介料0円</li>
+            <li><span aria-hidden="true">✓</span> 登録支援機関番号取得済</li>
+            <li><span aria-hidden="true">✓</span> 2019年設立・全国実績</li>
+          </ul>
+        </div>
+
+        <!-- 右: CSS抽象ビジュアル -->
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hv__ring hv__ring--outer"></div>
+          <div class="hv__ring hv__ring--mid"></div>
+          <div class="hv__ring hv__ring--inner"></div>
+          <div class="hv__dot hv__dot--1"></div>
+          <div class="hv__dot hv__dot--2"></div>
+          <div class="hv__dot hv__dot--3"></div>
+          <div class="hv__card hv__card--1">
+            <span class="hv__card-label">紹介料</span>
+            <span class="hv__card-value">¥0</span>
+          </div>
+          <div class="hv__card hv__card--2">
+            <span class="hv__card-label">対応言語</span>
+            <span class="hv__card-value">6言語</span>
+          </div>
+          <div class="hv__card hv__card--3">
+            <span class="hv__card-label">登録支援機関</span>
+            <span class="hv__card-value">認定済</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="hero__scroll-hint" aria-hidden="true">
         <div class="hero__scroll-line"></div>
+        <span>Scroll</span>
       </div>
     </section>
 
-    <!-- ========== ABOUT ========== -->
-    <section class="section section--white" id="about">
-      <div class="container">
-        <div class="section__header">
-          <p class="section__label">About</p>
-          <h2 class="section__title">法人概要</h2>
-        </div>
-        <div class="about__grid">
-          <div class="about__message">
-            <h3 class="about__message-title">ご挨拶</h3>
-            <p class="about__message-text">
-              日本は今、深刻な人材不足に直面しています。一方、ミャンマーには日本で働くことを夢見る若者が数多くいます。
-            </p>
-            <p class="about__message-text">
-              私たちは、ミャンマー現地の日本語学校と直接提携し、日本語教育を受けた優秀な人材を日本企業様へご紹介しています。単なる人材の紹介にとどまらず、登録支援機関として入国前の準備から就労後の生活支援まで、一貫したサポートを提供いたします。
-            </p>
-            <p class="about__message-text">
-              日本とミャンマーの架け橋として、双方にとって実りある関係を築くこと。それが私たちの使命です。
-            </p>
-            <p class="about__message-name">
-              一般社団法人アジア人材養成機構<br>代表理事&emsp;小木曽 玉美
-            </p>
+    <!-- ================================================================
+         STATS BAR / 主な実績
+         ================================================================ -->
+    <section class="stats" aria-label="主な特徴">
+      <div class="container stats__inner">
+        <div class="stats__item">
+          <div class="stats__num-wrap">
+            <span class="stats__num" data-target="0">0</span>
+            <span class="stats__unit">円</span>
           </div>
-          <div class="about__info">
-            <table class="info-table">
+          <p class="stats__label">企業様の紹介手数料</p>
+        </div>
+        <div class="stats__sep" aria-hidden="true"></div>
+        <div class="stats__item">
+          <div class="stats__num-wrap stats__num-wrap--text">
+            <span class="stats__text-val">登録支援機関</span>
+          </div>
+          <p class="stats__label">番号 19登-002242</p>
+        </div>
+        <div class="stats__sep" aria-hidden="true"></div>
+        <div class="stats__item">
+          <div class="stats__num-wrap">
+            <span class="stats__num" data-target="6">0</span>
+            <span class="stats__unit">言語</span>
+          </div>
+          <p class="stats__label">多言語対応スタッフ在籍</p>
+        </div>
+        <div class="stats__sep" aria-hidden="true"></div>
+        <div class="stats__item">
+          <div class="stats__num-wrap">
+            <span class="stats__num" data-target="7">0</span>
+            <span class="stats__unit">業種</span>
+          </div>
+          <p class="stats__label">特定技能対応業種</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         選ばれる3つの強み
+         ================================================================ -->
+    <section class="section strengths" id="strengths">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">OUR STRENGTHS</p>
+          <h2 class="section-title">選ばれる3つの理由</h2>
+          <p class="section-desc">アジア人材養成機構だからこそ実現できる、企業様の採用課題を解決する強み。</p>
+        </div>
+
+        <div class="strengths__grid">
+
+          <!-- 強み 01 -->
+          <article class="scard reveal">
+            <div class="scard__head">
+              <span class="scard__num" aria-hidden="true">01</span>
+              <div class="scard__icon" aria-hidden="true">¥</div>
+            </div>
+            <h3 class="scard__title">紹介料<br>完全無料</h3>
+            <p class="scard__body">企業様からの人材紹介手数料は一切いただきません。採用コストを大幅に抑えながら、日本語能力を持つ優秀なミャンマー人材を採用できます。まずはお気軽にご相談ください。</p>
+            <a href="#contact" class="scard__link">相談する →</a>
+          </article>
+
+          <!-- 強み 02 -->
+          <article class="scard scard--featured reveal">
+            <div class="scard__head">
+              <span class="scard__num" aria-hidden="true">02</span>
+              <div class="scard__icon" aria-hidden="true">V</div>
+            </div>
+            <h3 class="scard__title">現地日本語学校<br>V-FIRSTと直接提携</h3>
+            <p class="scard__body">ミャンマー現地の日本語学校「V-FIRST」と直接提携。N4〜N3レベルの日本語能力を持つ人材を、来日前からしっかり育成した状態でご紹介します。現地との深いパイプが人材の質を担保します。</p>
+            <a href="#contact" class="scard__link">相談する →</a>
+          </article>
+
+          <!-- 強み 03 -->
+          <article class="scard reveal">
+            <div class="scard__head">
+              <span class="scard__num" aria-hidden="true">03</span>
+              <div class="scard__icon" aria-hidden="true">✦</div>
+            </div>
+            <h3 class="scard__title">入社後も<br>登録支援で全面フォロー</h3>
+            <p class="scard__body">住居手配・生活オリエンテーション・定期面談・行政手続き代行など、特定技能制度が定める支援業務を一括担当。企業様は本業に専念でき、外国人材の早期定着を実現します。</p>
+            <a href="#contact" class="scard__link">相談する →</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         対応業種
+         ================================================================ -->
+    <section class="section section--gray industries" id="industries">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">INDUSTRIES</p>
+          <h2 class="section-title">対応業種</h2>
+          <p class="section-desc">特定技能制度の対象となる幅広い業種に対応しています。</p>
+        </div>
+
+        <div class="industries__grid">
+
+          <div class="icard reveal">
+            <div class="icard__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 10C26.2 10 28 8.2 28 6S26.2 2 24 2 20 3.8 20 6s1.8 4 4 4z" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M16 22c0-4.4 3.6-8 8-8s8 3.6 8 8v4H16v-4z" stroke="currentColor" stroke-width="2.2"/>
+                <rect x="8" y="26" width="32" height="20" rx="3" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M20 36h8M24 32v8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="icard__name">介護施設</h3>
+            <p class="icard__note">特養・デイサービス・訪問介護など</p>
+          </div>
+
+          <div class="icard reveal">
+            <div class="icard__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="30" width="40" height="12" rx="2" stroke="currentColor" stroke-width="2.2"/>
+                <rect x="10" y="18" width="28" height="14" rx="2" stroke="currentColor" stroke-width="2.2"/>
+                <rect x="16" y="8" width="16" height="12" rx="2" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M24 30V42M16 30V42M32 30V42" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="icard__name">製造業・工場</h3>
+            <p class="icard__note">素形材・産業機械・電気電子など</p>
+          </div>
+
+          <div class="icard reveal">
+            <div class="icard__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 42V16L24 6l16 10v26" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                <rect x="18" y="28" width="12" height="14" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M12 22h6M30 22h6M12 30h4M32 30h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="icard__name">ビルクリーニング</h3>
+            <p class="icard__note">建物清掃・施設管理など</p>
+          </div>
+
+          <div class="icard reveal">
+            <div class="icard__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 18h28v4H10z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M14 22v16h20V22" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M19 30h10M19 36h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M18 18V10M24 18V8M30 18V10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="icard__name">外食業</h3>
+            <p class="icard__note">レストラン・飲食料品製造業など</p>
+          </div>
+
+          <div class="icard reveal">
+            <div class="icard__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="10" width="36" height="32" rx="3" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M6 20h36" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M16 10V6M32 10V6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <rect x="12" y="26" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2"/>
+                <rect x="28" y="26" width="8" height="8" rx="1" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <h3 class="icard__name">宿泊業</h3>
+            <p class="icard__note">ホテル・旅館・民泊施設など</p>
+          </div>
+
+          <div class="icard reveal">
+            <div class="icard__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M24 42V20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M24 28C24 28 14 22 10 12c10-2 18 4 14 16z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M24 34C24 34 34 28 38 18c-10-2-18 4-14 16z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M6 42h36" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="icard__name">農業</h3>
+            <p class="icard__note">耕種農業・畜産農業など</p>
+          </div>
+
+          <div class="icard reveal">
+            <div class="icard__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 42V24L24 8l18 16v18" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                <path d="M16 42V32h16v10" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M24 8V4M10 28h4M34 28h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="icard__name">建設業</h3>
+            <p class="icard__note">型枠・左官・配管・電気工事など</p>
+          </div>
+
+          <div class="icard icard--cta reveal">
+            <div class="icard__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="2.2"/>
+                <path d="M24 16v16M16 24h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 class="icard__name">その他の業種</h3>
+            <p class="icard__note">まずはお気軽にご相談ください</p>
+            <a href="#contact" class="btn btn--sm btn--outline">相談する →</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ご利用の流れ
+         ================================================================ -->
+    <section class="section flow" id="service-flow">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">HOW IT WORKS</p>
+          <h2 class="section-title">ご利用の流れ</h2>
+          <p class="section-desc">お問い合わせから採用・入社後のサポートまで、ワンストップで対応します。</p>
+        </div>
+
+        <div class="flow__track">
+          <div class="flow-step reveal">
+            <div class="flow-step__num">01</div>
+            <div class="flow-step__body">
+              <h3 class="flow-step__title">お問い合わせ・ご相談</h3>
+              <p class="flow-step__text">フォームまたはお電話でお気軽にご連絡ください。採用したい業種・人数・時期などのご要望をヒアリングします。</p>
+            </div>
+          </div>
+          <div class="flow-step reveal">
+            <div class="flow-step__num">02</div>
+            <div class="flow-step__body">
+              <h3 class="flow-step__title">候補者のご提案</h3>
+              <p class="flow-step__text">ご要望に合った候補者を複数ご提案します。経歴・日本語レベル・スキルシートをご確認いただけます。</p>
+            </div>
+          </div>
+          <div class="flow-step reveal">
+            <div class="flow-step__num">03</div>
+            <div class="flow-step__body">
+              <h3 class="flow-step__title">面接・選考（通訳サポートあり）</h3>
+              <p class="flow-step__text">オンラインでの面接を実施します。ミャンマー語通訳が同席し、候補者の人柄・意欲をしっかりとご確認いただけます。</p>
+            </div>
+          </div>
+          <div class="flow-step reveal">
+            <div class="flow-step__num">04</div>
+            <div class="flow-step__body">
+              <h3 class="flow-step__title">入国・就労手続きサポート</h3>
+              <p class="flow-step__text">在留資格申請・就労ビザ取得・入国手続きなど複雑な書類作業を代行し、スムーズな来日をサポートします。</p>
+            </div>
+          </div>
+          <div class="flow-step reveal">
+            <div class="flow-step__num">05</div>
+            <div class="flow-step__body">
+              <h3 class="flow-step__title">入社・登録支援開始</h3>
+              <p class="flow-step__text">入社後は登録支援機関として、生活オリエンテーション・住居サポート・定期面談を継続実施。長期定着を支援します。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow__cta">
+          <a href="#contact" class="btn btn--primary btn--lg">まずは無料でご相談 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         特定技能とは
+         ================================================================ -->
+    <section class="section section--gray tokutei" id="tokutei">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">WHAT IS TOKUTEI GINO?</p>
+          <h2 class="section-title">特定技能とは</h2>
+          <p class="section-desc">2019年4月に創設された在留資格制度で、即戦力となる外国人材を雇用できる仕組みです。</p>
+        </div>
+
+        <div class="tokutei__layout">
+          <div class="tokutei__cards">
+            <div class="tcard reveal">
+              <div class="tcard__badge">特定技能 1号</div>
+              <h3 class="tcard__title">即戦力人材を最長5年</h3>
+              <ul class="tcard__list">
+                <li>在留期間：最長5年（通算）</li>
+                <li>家族帯同：原則不可</li>
+                <li>日本語：N4相当以上</li>
+                <li>技能試験：分野別に合格が必要</li>
+                <li>登録支援機関の支援義務あり</li>
+              </ul>
+            </div>
+            <div class="tcard tcard--2 reveal">
+              <div class="tcard__badge tcard__badge--2">特定技能 2号</div>
+              <h3 class="tcard__title">熟練者は期間制限なし</h3>
+              <ul class="tcard__list">
+                <li>在留期間：更新の上、無制限</li>
+                <li>家族帯同：可</li>
+                <li>永住申請：要件を満たせば可</li>
+                <li>対象業種：順次拡大中</li>
+                <li>長期的な戦力として活躍</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="tokutei__merits reveal">
+            <h3 class="tokutei__merits-title">企業側のメリット</h3>
+            <ul class="merit-list">
+              <li class="merit-item">
+                <div class="merit-item__check" aria-hidden="true">✓</div>
+                <div>
+                  <strong>即戦力採用</strong>
+                  <p>一定の日本語と技能を持つ人材を採用できる</p>
+                </div>
+              </li>
+              <li class="merit-item">
+                <div class="merit-item__check" aria-hidden="true">✓</div>
+                <div>
+                  <strong>柔軟な雇用形態</strong>
+                  <p>技能実習と異なり転職・配置転換に対応しやすい</p>
+                </div>
+              </li>
+              <li class="merit-item">
+                <div class="merit-item__check" aria-hidden="true">✓</div>
+                <div>
+                  <strong>幅広い対応業種</strong>
+                  <p>16分野で受け入れ可能（2024年時点）</p>
+                </div>
+              </li>
+              <li class="merit-item">
+                <div class="merit-item__check" aria-hidden="true">✓</div>
+                <div>
+                  <strong>長期定着の実現</strong>
+                  <p>1号→2号へのキャリアアップで長期就労を実現</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         多言語対応
+         ================================================================ -->
+    <section class="section languages" id="languages">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">MULTILINGUAL SUPPORT</p>
+          <h2 class="section-title">多言語対応</h2>
+          <p class="section-desc">スタッフが複数の言語に対応。コミュニケーションの不安を解消します。</p>
+        </div>
+        <div class="lang-grid">
+          <div class="lcard reveal"><div class="lcard__flag">🇯🇵</div><div class="lcard__name">日本語</div><div class="lcard__en">Japanese</div></div>
+          <div class="lcard reveal"><div class="lcard__flag">🇲🇲</div><div class="lcard__name">ミャンマー語</div><div class="lcard__en">Burmese</div></div>
+          <div class="lcard reveal"><div class="lcard__flag">🇬🇧</div><div class="lcard__name">英語</div><div class="lcard__en">English</div></div>
+          <div class="lcard reveal"><div class="lcard__flag">🇻🇳</div><div class="lcard__name">ベトナム語</div><div class="lcard__en">Vietnamese</div></div>
+          <div class="lcard reveal"><div class="lcard__flag">🇨🇳</div><div class="lcard__name">中国語</div><div class="lcard__en">Chinese</div></div>
+          <div class="lcard reveal"><div class="lcard__flag">🇰🇷</div><div class="lcard__name">韓国語</div><div class="lcard__en">Korean</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         よくある質問 (FAQ)
+         ================================================================ -->
+    <section class="section section--gray faq" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">FAQ</p>
+          <h2 class="section-title">よくある質問</h2>
+          <p class="section-desc">企業様からよくいただくご質問をまとめました。</p>
+        </div>
+        <div class="faq__list">
+
+          <details class="faq-item reveal">
+            <summary class="faq-item__q">
+              <span>本当に紹介手数料が無料なのですか？</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-item__a">
+              <p>はい、企業様への人材紹介手数料は一切いただいておりません。当機構は海外の送り出し機関との協力関係により収益を確保しており、受け入れ企業様のコストを最小化する仕組みを採用しています。</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary class="faq-item__q">
+              <span>ミャンマー人材の日本語レベルはどの程度ですか？</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-item__a">
+              <p>提携する現地日本語学校「V-FIRST」で教育を受けた人材が中心です。JLPT N4〜N3レベルを目安に、日常会話が可能な方をご紹介します。面接時にはミャンマー語通訳が同席しますので、実際のコミュニケーション力を直接ご確認いただけます。</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary class="faq-item__q">
+              <span>採用から来日までどのくらいの期間がかかりますか？</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-item__a">
+              <p>在留資格申請の審査期間などにより異なりますが、一般的に面接から入社まで3〜6ヶ月程度を目安にお考えください。できるだけ早期にお問い合わせいただくと、余裕を持ったスケジュールで進められます。</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary class="faq-item__q">
+              <span>登録支援機関として具体的に何をしてもらえますか？</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-item__a">
+              <p>特定技能制度が義務付ける支援をすべて実施します。①事前ガイダンス ②出入国手続きの支援 ③住居確保の支援 ④生活オリエンテーション ⑤日本語学習の機会提供 ⑥相談・苦情対応 ⑦日本人との交流促進 ⑧定期面談と行政への報告書類作成。企業様の負担を最小化します。</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary class="faq-item__q">
+              <span>茨城県以外の企業でも対応してもらえますか？</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-item__a">
+              <p>はい、全国の企業様に対応しています。初回のご相談・面接・支援業務すべてオンラインでも対応可能です。遠方の企業様もお気軽にお問い合わせください。</p>
+            </div>
+          </details>
+
+          <details class="faq-item reveal">
+            <summary class="faq-item__q">
+              <span>受け入れに必要な社内体制はありますか？</span>
+              <span class="faq-item__icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-item__a">
+              <p>登録支援機関（当機構）に支援を委託することで、社内に専任の支援担当者を置く必要はありません。ただし、適切な賃金水準（日本人と同等以上）の確保や安全衛生環境の整備は必要です。詳細はご相談いただければ丁寧にご説明します。</p>
+            </div>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         会社概要
+         ================================================================ -->
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">ABOUT US</p>
+          <h2 class="section-title">会社概要</h2>
+        </div>
+        <div class="about__layout">
+
+          <div class="about__table-wrap reveal">
+            <table class="about__table">
               <tbody>
-                <tr><th>法人名</th><td>一般社団法人アジア人材養成機構</td></tr>
-                <tr><th>代表者</th><td>小木曽 玉美</td></tr>
-                <tr><th>所在地</th><td>〒300-0051<br>茨城県土浦市真鍋4-6-18</td></tr>
-                <tr><th>事業内容</th><td>外国人材紹介事業<br>登録支援機関事業</td></tr>
-                <tr><th>登録支援機関番号</th><td>19登-002242</td></tr>
-                <tr><th>登録日</th><td>2019年9月19日</td></tr>
-                <tr><th>対応言語</th><td>日本語 / ミャンマー語 / 英語</td></tr>
+                <tr><th scope="row">法人名</th><td>一般社団法人アジア人材養成機構</td></tr>
+                <tr><th scope="row">代表者</th><td>小木曽 玉美</td></tr>
+                <tr><th scope="row">所在地</th><td>〒300-0051<br>茨城県土浦市真鍋4-6-18</td></tr>
+                <tr><th scope="row">電話番号</th><td><a href="tel:029XXXXXXX">029-XXX-XXXX</a></td></tr>
+                <tr><th scope="row">メールアドレス</th><td><a href="mailto:info@example.com">info@example.com</a></td></tr>
+                <tr><th scope="row">事業内容</th><td>外国人材紹介事業、登録支援機関事業</td></tr>
+                <tr><th scope="row">登録支援機関番号</th><td>19登-002242</td></tr>
+                <tr><th scope="row">登録日</th><td>2019年9月19日</td></tr>
+                <tr><th scope="row">対応言語</th><td>日本語 / ミャンマー語 / 英語 / ベトナム語 / 中国語 / 韓国語</td></tr>
               </tbody>
             </table>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ========== STRENGTHS ========== -->
-    <section class="section section--light" id="strengths">
-      <div class="container">
-        <div class="section__header">
-          <p class="section__label">Strengths</p>
-          <h2 class="section__title">私たちの強み</h2>
-        </div>
-        <div class="strengths__grid">
-          <div class="strength-card">
-            <div class="strength-card__icon">
-              <i class="fa-solid fa-yen-sign"></i>
-            </div>
-            <div class="strength-card__badge">0円</div>
-            <h3 class="strength-card__title">紹介料無料</h3>
-            <p class="strength-card__text">
-              日本の受入企業様からは紹介料を一切いただきません。コストを抑えながら、優秀なミャンマー人材を採用できます。
-            </p>
-          </div>
-          <div class="strength-card">
-            <div class="strength-card__icon">
-              <i class="fa-solid fa-graduation-cap"></i>
-            </div>
-            <h3 class="strength-card__title">日本語学校と直接提携</h3>
-            <p class="strength-card__text">
-              ミャンマー現地の日本語学校と提携し、日本語教育を受けた人材を豊富にご紹介可能。コミュニケーションの不安を解消します。
-            </p>
-          </div>
-          <div class="strength-card">
-            <div class="strength-card__icon">
-              <i class="fa-solid fa-hands-holding-circle"></i>
-            </div>
-            <h3 class="strength-card__title">入国から定着まで一貫支援</h3>
-            <p class="strength-card__text">
-              登録支援機関として、入国前ガイダンスから住居手配、生活サポート、定期面談まで、ワンストップでサポートいたします。
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== SERVICES ========== -->
-    <section class="section section--white" id="services">
-      <div class="container">
-        <div class="section__header">
-          <p class="section__label">Services</p>
-          <h2 class="section__title">事業内容</h2>
-        </div>
-        <div class="services__grid">
-          <div class="service-card">
-            <div class="service-card__header">
-              <div class="service-card__icon"><i class="fa-solid fa-user-group"></i></div>
-              <h3 class="service-card__title">外国人材紹介事業</h3>
-            </div>
-            <p class="service-card__desc">
-              ミャンマーの日本語学校と提携し、日本語能力を持つ即戦力人材を日本企業様へご紹介します。
-            </p>
-            <ul class="service-card__list">
-              <li><i class="fa-solid fa-check"></i>特定技能人材のご紹介</li>
-              <li><i class="fa-solid fa-check"></i>求人条件に合った人材の選定</li>
-              <li><i class="fa-solid fa-check"></i>オンライン面接の調整・通訳サポート</li>
-              <li><i class="fa-solid fa-check"></i>雇用契約締結の支援</li>
-              <li><i class="fa-solid fa-check"></i>ビザ申請・入国手続きの代行</li>
-            </ul>
-          </div>
-          <div class="service-card">
-            <div class="service-card__header">
-              <div class="service-card__icon"><i class="fa-solid fa-shield-halved"></i></div>
-              <h3 class="service-card__title">登録支援機関事業</h3>
-            </div>
-            <p class="service-card__desc">
-              特定技能外国人が安心して日本で生活・就労できるよう、法令に基づく義務的支援を実施します。
-            </p>
-            <ul class="service-card__list">
-              <li><i class="fa-solid fa-check"></i>入国前ガイダンスの実施</li>
-              <li><i class="fa-solid fa-check"></i>出入国時の送迎</li>
-              <li><i class="fa-solid fa-check"></i>住居確保・生活に必要な契約の支援</li>
-              <li><i class="fa-solid fa-check"></i>生活オリエンテーションの実施</li>
-              <li><i class="fa-solid fa-check"></i>公的手続きへの同行</li>
-              <li><i class="fa-solid fa-check"></i>日本語学習の機会提供</li>
-              <li><i class="fa-solid fa-check"></i>相談・苦情への母語対応</li>
-              <li><i class="fa-solid fa-check"></i>日本人との交流促進</li>
-              <li><i class="fa-solid fa-check"></i>定期面談の実施</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== INDUSTRIES ========== -->
-    <section class="section section--light" id="industries">
-      <div class="container">
-        <div class="section__header">
-          <p class="section__label">Industries</p>
-          <h2 class="section__title">対応分野</h2>
-          <p class="section__subtitle">特定技能制度の対象分野を中心に、幅広い業種でのご紹介が可能です。</p>
-        </div>
-        <div class="industries__grid">
-          <div class="industry-card">
-            <div class="industry-card__icon"><i class="fa-solid fa-heart-pulse"></i></div>
-            <h3 class="industry-card__name">介護</h3>
-          </div>
-          <div class="industry-card">
-            <div class="industry-card__icon"><i class="fa-solid fa-industry"></i></div>
-            <h3 class="industry-card__name">製造業</h3>
-          </div>
-          <div class="industry-card">
-            <div class="industry-card__icon"><i class="fa-solid fa-broom"></i></div>
-            <h3 class="industry-card__name">ビルクリーニング</h3>
-          </div>
-          <div class="industry-card">
-            <div class="industry-card__icon"><i class="fa-solid fa-utensils"></i></div>
-            <h3 class="industry-card__name">外食業</h3>
-          </div>
-          <div class="industry-card">
-            <div class="industry-card__icon"><i class="fa-solid fa-hotel"></i></div>
-            <h3 class="industry-card__name">宿泊</h3>
-          </div>
-          <div class="industry-card">
-            <div class="industry-card__icon"><i class="fa-solid fa-tractor"></i></div>
-            <h3 class="industry-card__name">農業</h3>
-          </div>
-          <div class="industry-card">
-            <div class="industry-card__icon"><i class="fa-solid fa-burger"></i></div>
-            <h3 class="industry-card__name">飲食料品製造</h3>
-          </div>
-          <div class="industry-card">
-            <div class="industry-card__icon"><i class="fa-solid fa-building"></i></div>
-            <h3 class="industry-card__name">建設</h3>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== FLOW ========== -->
-    <section class="section section--white" id="flow">
-      <div class="container">
-        <div class="section__header">
-          <p class="section__label">Flow</p>
-          <h2 class="section__title">受入れの流れ</h2>
-          <p class="section__subtitle">お問い合わせから就労開始・定着支援まで、ワンストップでサポートいたします。</p>
-        </div>
-        <div class="flow__timeline">
-          <div class="flow-step">
-            <div class="flow-step__number">01</div>
-            <div class="flow-step__content">
-              <h3 class="flow-step__title">お問い合わせ・ご相談</h3>
-              <p class="flow-step__text">お電話・メールにてお気軽にご相談ください。ご相談は無料です。</p>
-            </div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-step__number">02</div>
-            <div class="flow-step__content">
-              <h3 class="flow-step__title">求人条件のヒアリング</h3>
-              <p class="flow-step__text">必要な人数・業種・求めるスキルや日本語レベルなどを詳しくお伺いします。</p>
-            </div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-step__number">03</div>
-            <div class="flow-step__content">
-              <h3 class="flow-step__title">人材のご紹介</h3>
-              <p class="flow-step__text">提携先の日本語学校から、条件に合った候補者を選定しご紹介します。</p>
-            </div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-step__number">04</div>
-            <div class="flow-step__content">
-              <h3 class="flow-step__title">面接</h3>
-              <p class="flow-step__text">オンライン面接を実施。通訳サポートも対応可能です。</p>
-            </div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-step__number">05</div>
-            <div class="flow-step__content">
-              <h3 class="flow-step__title">雇用契約・ビザ申請</h3>
-              <p class="flow-step__text">雇用契約の締結、在留資格の申請手続きを代行いたします。</p>
-            </div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-step__number">06</div>
-            <div class="flow-step__content">
-              <h3 class="flow-step__title">入国・就労開始</h3>
-              <p class="flow-step__text">空港への出迎え、住居への案内、生活オリエンテーションを実施します。</p>
-            </div>
-          </div>
-          <div class="flow-step">
-            <div class="flow-step__number">07</div>
-            <div class="flow-step__content">
-              <h3 class="flow-step__title">定着支援</h3>
-              <p class="flow-step__text">定期面談や生活相談など、就労後も継続的にサポートいたします。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== FAQ ========== -->
-    <section class="section section--light" id="faq">
-      <div class="container">
-        <div class="section__header">
-          <p class="section__label">FAQ</p>
-          <h2 class="section__title">よくある質問</h2>
-        </div>
-        <div class="faq__list">
-          <div class="faq-item">
-            <button class="faq-item__question" aria-expanded="false">
-              <span>紹介料は本当に無料ですか？</span>
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div class="faq-item__answer">
-              <p>はい、日本の受入企業様からは紹介料を一切いただいておりません。安心してご利用ください。</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-item__question" aria-expanded="false">
-              <span>どのような人材を紹介してもらえますか？</span>
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div class="faq-item__answer">
-              <p>ミャンマー現地の日本語学校で教育を受けた、日本語でコミュニケーションが取れる人材をご紹介します。日本語能力試験N4〜N3レベル以上の方が中心です。</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-item__question" aria-expanded="false">
-              <span>入国から就労開始までどのくらいかかりますか？</span>
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div class="faq-item__answer">
-              <p>通常、内定から入国まで3〜6ヶ月程度です。ビザ申請や各種手続きのスケジュールにより変動いたします。詳しくはお問い合わせください。</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-item__question" aria-expanded="false">
-              <span>就労開始後のサポートはありますか？</span>
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div class="faq-item__answer">
-              <p>登録支援機関として、就労後も定期面談・生活相談・公的手続きの同行など、継続的にサポートいたします。母語（ミャンマー語）での対応も可能です。</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-item__question" aria-expanded="false">
-              <span>特定技能以外の在留資格にも対応していますか？</span>
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div class="faq-item__answer">
-              <p>現在は特定技能1号を中心にご紹介しております。その他の在留資格についてもご相談に応じますので、お気軽にお問い合わせください。</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== CONTACT ========== -->
-    <section class="section section--dark" id="contact">
-      <div class="container">
-        <div class="section__header section__header--light">
-          <p class="section__label">Contact</p>
-          <h2 class="section__title">お問い合わせ</h2>
-          <p class="section__subtitle">人材のご相談・お見積もりなど、お気軽にお問い合わせください。</p>
-        </div>
-        <div class="contact__grid">
-          <div class="contact__info">
-            <div class="contact__info-item">
-              <div class="contact__info-icon"><i class="fa-solid fa-phone"></i></div>
-              <div>
-                <p class="contact__info-label">お電話でのお問い合わせ</p>
-                <p class="contact__info-value contact__info-value--large">029-XXX-XXXX</p>
-                <p class="contact__info-note">受付時間：平日 9:00〜18:00</p>
+          <div class="about__emblem-wrap reveal" aria-hidden="true">
+            <div class="about__emblem-card">
+              <div class="about__emblem-letters">AMO</div>
+              <p class="about__emblem-name">一般社団法人<br>アジア人材養成機構</p>
+              <div class="about__emblem-reg">
+                <span>登録支援機関</span>
+                <strong>19登-002242</strong>
               </div>
-            </div>
-            <div class="contact__info-item">
-              <div class="contact__info-icon"><i class="fa-solid fa-envelope"></i></div>
-              <div>
-                <p class="contact__info-label">メールでのお問い合わせ</p>
-                <p class="contact__info-value">info@example.com</p>
-              </div>
-            </div>
-            <div class="contact__info-item">
-              <div class="contact__info-icon"><i class="fa-solid fa-location-dot"></i></div>
-              <div>
-                <p class="contact__info-label">所在地</p>
-                <p class="contact__info-value">〒300-0051<br>茨城県土浦市真鍋4-6-18</p>
-              </div>
+              <div class="about__emblem-est">Est. 2019</div>
             </div>
           </div>
-          <form class="contact__form" id="contactForm">
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         お問い合わせフォーム
+         ================================================================ -->
+    <section class="section section--dark contact" id="contact">
+      <div class="container">
+        <div class="section-header section-header--light">
+          <p class="section-eyebrow">CONTACT</p>
+          <h2 class="section-title">お問い合わせ</h2>
+          <p class="section-desc">採用のご相談・資料請求など、お気軽にお問い合わせください。<br>通常1〜2営業日以内にご返信いたします。</p>
+        </div>
+
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="form-grid">
+
+            <div class="form-group form-group--full">
+              <label for="company" class="form-label">会社名 <span class="form-req">必須</span></label>
+              <input type="text" id="company" name="company" class="form-input"
+                placeholder="株式会社〇〇" required autocomplete="organization">
+              <span class="form-err" id="companyError" role="alert"></span>
+            </div>
+
             <div class="form-group">
-              <label for="company">会社名 <span class="required">必須</span></label>
-              <input type="text" id="company" name="company" required>
+              <label for="name" class="form-label">担当者名 <span class="form-req">必須</span></label>
+              <input type="text" id="name" name="name" class="form-input"
+                placeholder="山田 太郎" required autocomplete="name">
+              <span class="form-err" id="nameError" role="alert"></span>
             </div>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="name">ご担当者名 <span class="required">必須</span></label>
-                <input type="text" id="name" name="name" required>
+
+            <div class="form-group">
+              <label for="phone" class="form-label">電話番号 <span class="form-req">必須</span></label>
+              <input type="tel" id="phone" name="phone" class="form-input"
+                placeholder="029-000-0000" required autocomplete="tel">
+              <span class="form-err" id="phoneError" role="alert"></span>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label for="email" class="form-label">メールアドレス <span class="form-req">必須</span></label>
+              <input type="email" id="email" name="email" class="form-input"
+                placeholder="info@company.co.jp" required autocomplete="email">
+              <span class="form-err" id="emailError" role="alert"></span>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label for="industry" class="form-label">検討中の業種</label>
+              <div class="form-select-wrap">
+                <select id="industry" name="industry" class="form-select">
+                  <option value="">選択してください</option>
+                  <option value="介護施設">介護施設</option>
+                  <option value="製造業・工場">製造業・工場</option>
+                  <option value="ビルクリーニング">ビルクリーニング</option>
+                  <option value="外食業・飲食料品製造">外食業・飲食料品製造</option>
+                  <option value="宿泊業">宿泊業</option>
+                  <option value="農業">農業</option>
+                  <option value="建設業">建設業</option>
+                  <option value="その他">その他</option>
+                </select>
+                <span class="form-select-arr" aria-hidden="true">▾</span>
               </div>
-              <div class="form-group">
-                <label for="phone">電話番号 <span class="required">必須</span></label>
-                <input type="tel" id="phone" name="phone" required>
-              </div>
             </div>
-            <div class="form-group">
-              <label for="email">メールアドレス <span class="required">必須</span></label>
-              <input type="email" id="email" name="email" required>
+
+            <div class="form-group form-group--full">
+              <label for="message" class="form-label">お問い合わせ内容 <span class="form-req">必須</span></label>
+              <textarea id="message" name="message" class="form-textarea" rows="6"
+                placeholder="採用したい人数・希望時期・その他ご質問などをお書きください。" required></textarea>
+              <span class="form-err" id="messageError" role="alert"></span>
             </div>
-            <div class="form-group">
-              <label for="industry">ご検討中の業種</label>
-              <select id="industry" name="industry">
-                <option value="">選択してください</option>
-                <option value="介護">介護</option>
-                <option value="製造業">製造業</option>
-                <option value="ビルクリーニング">ビルクリーニング</option>
-                <option value="外食業">外食業</option>
-                <option value="宿泊">宿泊</option>
-                <option value="農業">農業</option>
-                <option value="飲食料品製造">飲食料品製造</option>
-                <option value="建設">建設</option>
-                <option value="その他">その他</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="message">お問い合わせ内容 <span class="required">必須</span></label>
-              <textarea id="message" name="message" rows="5" required></textarea>
-            </div>
-            <button type="submit" class="btn btn--primary btn--full">送信する</button>
-          </form>
-        </div>
+
+          </div>
+
+          <div class="form-privacy">
+            <label class="form-check-label">
+              <input type="checkbox" id="privacy" name="privacy" class="form-check" required>
+              <span class="form-check-box" aria-hidden="true"></span>
+              <a href="#" class="form-privacy-link">プライバシーポリシー</a>に同意する
+            </label>
+            <span class="form-err" id="privacyError" role="alert"></span>
+          </div>
+
+          <div class="form-submit">
+            <button type="submit" class="btn btn--primary btn--lg btn--wide" id="submitBtn">
+              送信する <span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="form-success" id="formSuccess" hidden role="status" aria-live="polite">
+            <div class="form-success__icon" aria-hidden="true">✓</div>
+            <h3>送信が完了しました</h3>
+            <p>お問い合わせありがとうございます。<br>1〜2営業日以内にご連絡いたします。</p>
+          </div>
+        </form>
       </div>
     </section>
 
   </main>
 
-  <!-- ========== FOOTER ========== -->
+  <!-- ================================================================
+       FOOTER
+       ================================================================ -->
   <footer class="footer">
     <div class="container footer__inner">
-      <div class="footer__brand">
-        <p class="footer__logo">一般社団法人アジア人材養成機構</p>
-        <p class="footer__address">〒300-0051 茨城県土浦市真鍋4-6-18</p>
-        <p class="footer__reg">登録支援機関番号：19登-002242</p>
+      <div class="footer__top">
+
+        <div class="footer__brand">
+          <div class="footer__logo">
+            <div class="footer__logo-emblem" aria-hidden="true">AMO</div>
+            <div class="footer__logo-text">
+              <span class="footer__logo-main">アジア人材養成機構</span>
+              <span class="footer__logo-sub">一般社団法人</span>
+            </div>
+          </div>
+          <address class="footer__address">
+            〒300-0051 茨城県土浦市真鍋4-6-18<br>
+            TEL:&nbsp;<a href="tel:029XXXXXXX">029-XXX-XXXX</a><br>
+            MAIL:&nbsp;<a href="mailto:info@example.com">info@example.com</a>
+          </address>
+          <p class="footer__reg">登録支援機関番号：19登-002242　登録日：2019年9月19日</p>
+        </div>
+
+        <nav class="footer__nav" aria-label="フッターナビゲーション">
+          <div class="footer__nav-col">
+            <p class="footer__nav-heading">サービス</p>
+            <ul>
+              <li><a href="#strengths">3つの強み</a></li>
+              <li><a href="#industries">対応業種</a></li>
+              <li><a href="#service-flow">ご利用の流れ</a></li>
+              <li><a href="#tokutei">特定技能とは</a></li>
+            </ul>
+          </div>
+          <div class="footer__nav-col">
+            <p class="footer__nav-heading">情報</p>
+            <ul>
+              <li><a href="#languages">多言語対応</a></li>
+              <li><a href="#faq">よくある質問</a></li>
+              <li><a href="#about">会社概要</a></li>
+              <li><a href="#contact">お問い合わせ</a></li>
+            </ul>
+          </div>
+        </nav>
+
       </div>
-      <nav class="footer__nav">
-        <ul>
-          <li><a href="#about">法人概要</a></li>
-          <li><a href="#strengths">強み</a></li>
-          <li><a href="#services">事業内容</a></li>
-          <li><a href="#industries">対応分野</a></li>
-          <li><a href="#flow">受入れの流れ</a></li>
-          <li><a href="#faq">よくある質問</a></li>
-          <li><a href="#contact">お問い合わせ</a></li>
-        </ul>
-      </nav>
-    </div>
-    <div class="footer__bottom">
-      <div class="container">
-        <p>&copy; 2025 一般社団法人アジア人材養成機構 All Rights Reserved.</p>
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; 2024 一般社団法人アジア人材養成機構. All Rights Reserved.</p>
       </div>
     </div>
   </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="ページトップへ戻る" hidden>
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
 
   <script src="js/main.js"></script>
 </body>
