@@ -800,21 +800,18 @@ address { font-style: normal; }
    ご利用の流れ (FLOW)
    ========================================================== */
 .flow__track {
-  max-width: 760px;
+  max-width: 680px;
   margin-inline: auto;
   margin-bottom: var(--sp-12);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
   position: relative;
+  padding-left: 24px;
 }
 
-/* 縦ライン */
 .flow__track::before {
   content: '';
   position: absolute;
   top: 32px;
-  left: calc(50% - 1px);
+  left: 47px;
   bottom: 32px;
   width: 2px;
   background: linear-gradient(to bottom, var(--c-border-md), transparent);
@@ -822,22 +819,14 @@ address { font-style: normal; }
 }
 
 .flow-step {
-  padding: var(--sp-6) var(--sp-6) var(--sp-8);
-  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: var(--sp-3);
+  align-items: flex-start;
+  gap: var(--sp-6);
+  padding: var(--sp-5) 0;
+  position: relative;
 }
 
-/* 奇数: 左 */
-.flow-step:nth-child(odd)  { grid-column: 1; text-align: right; padding-right: var(--sp-10); }
-/* 偶数: 右 */
-.flow-step:nth-child(even) { grid-column: 2; text-align: left;  padding-left: var(--sp-10); }
-
-/* ステップ番号 (中央) */
 .flow-step__num {
-  position: absolute;
-  top: var(--sp-5);
   width: 48px;
   height: 48px;
   border-radius: 50%;
@@ -848,8 +837,10 @@ address { font-style: normal; }
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 0 4px var(--c-bg), 0 4px 14px rgba(15,43,76,0.2);
+  flex-shrink: 0;
+  position: relative;
   z-index: 1;
+  box-shadow: 0 0 0 4px var(--c-bg), 0 4px 14px rgba(15,43,76,0.2);
   transition: background var(--tr), transform var(--tr);
 }
 .flow-step:hover .flow-step__num {
@@ -857,14 +848,16 @@ address { font-style: normal; }
   transform: scale(1.1);
 }
 
-.flow-step:nth-child(odd)  .flow-step__num { right: calc(var(--sp-10) - 24px); }
-.flow-step:nth-child(even) .flow-step__num { left: calc(var(--sp-10) - 24px); }
+.flow-step__body {
+  padding-top: var(--sp-2);
+}
 
 .flow-step__title {
   font-size: var(--fs-lg);
   font-weight: var(--fw-b);
   color: var(--c-primary);
   line-height: var(--lh-snug);
+  margin-bottom: var(--sp-2);
 }
 .flow-step__text {
   font-size: var(--fs-sm);
@@ -1420,22 +1413,8 @@ address { font-style: normal; }
   /* 業種: 2列 */
   .industries__grid { grid-template-columns: repeat(2, 1fr); }
 
-  /* フロー: 1列 */
-  .flow__track {
-    grid-template-columns: 1fr;
-    max-width: 560px;
-    margin-inline: auto;
-  }
-  .flow__track::before { display: none; }
-  .flow-step:nth-child(odd),
-  .flow-step:nth-child(even) {
-    grid-column: 1;
-    text-align: left;
-    padding-left: 72px;
-    padding-right: var(--sp-4);
-  }
-  .flow-step:nth-child(odd)  .flow-step__num,
-  .flow-step:nth-child(even) .flow-step__num { left: 0; right: auto; }
+  /* フロー */
+  .flow__track { padding-left: 0; }
 
   /* 特定技能: 縦積み */
   .tokutei__layout { grid-template-columns: 1fr; }
