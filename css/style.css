@@ -799,33 +799,45 @@ address { font-style: normal; }
 /* ==========================================================
    ご利用の流れ (FLOW)
    ========================================================== */
+/* ====================================================
+   ご利用の流れ (FLOW)
+   番号円（左）＋テキスト（右）の縦並びレイアウト。
+   旧: 千鳥配置 (absolute配置で番号がテキストに重なる問題) → 廃止
+   新: grid 2列 (48px固定 | 1fr) で番号とテキストを完全分離
+   ==================================================== */
 .flow__track {
-  max-width: 680px;
+  max-width: 640px;
   margin-inline: auto;
   margin-bottom: var(--sp-12);
   position: relative;
-  padding-left: 24px;
 }
 
+/* 縦ライン: 番号円の中心に合わせて左 23px */
 .flow__track::before {
   content: '';
   position: absolute;
-  top: 32px;
-  left: 47px;
-  bottom: 32px;
+  top: 48px;          /* 最初の番号円の下端 */
+  left: 23px;         /* 番号円中心 (48px ÷ 2 - 1px) */
+  bottom: 72px;       /* 最後の番号円より少し上で終了 */
   width: 2px;
-  background: linear-gradient(to bottom, var(--c-border-md), transparent);
+  background: linear-gradient(to bottom, var(--c-primary-l), rgba(27,79,138,0.06));
   pointer-events: none;
 }
 
+/* 各ステップ: 番号円とテキストを grid で横並び */
 .flow-step {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--sp-6);
-  padding: var(--sp-5) 0;
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: var(--sp-5);
+  padding-bottom: var(--sp-8);
   position: relative;
+  /* 旧レイアウトの odd/even 上書きを明示的にリセット */
+  text-align: left;
+  padding-left: 0;
+  padding-right: 0;
 }
 
+/* 番号円: relative 配置でグリッド内に収める */
 .flow-step__num {
   width: 48px;
   height: 48px;
@@ -838,16 +850,19 @@ address { font-style: normal; }
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  /* absolute を使わず relative のまま */
   position: relative;
   z-index: 1;
   box-shadow: 0 0 0 4px var(--c-bg), 0 4px 14px rgba(15,43,76,0.2);
   transition: background var(--tr), transform var(--tr);
+  /* top / right / left の旧値は不要なので未指定 */
 }
 .flow-step:hover .flow-step__num {
   background: var(--c-accent);
-  transform: scale(1.1);
+  transform: scale(1.05);
 }
 
+/* テキストエリア */
 .flow-step__body {
   padding-top: var(--sp-2);
 }
@@ -1322,6 +1337,293 @@ address { font-style: normal; }
 .footer__copy   { font-size: var(--fs-xs); color: rgba(255,255,255,0.2); }
 
 /* ==========================================================
+   ▼ 変更1: ミャンマー現地パートナーセクション
+   Success Services Education Center（V-FIRSTミャンマー株式会社 運営）
+   ========================================================== */
+
+/* セクション自体は .section--gray を継承 */
+
+/* カード全体 (左右2カラム) */
+.partner__card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+  background: var(--c-bg);
+  border: 1px solid var(--c-border);
+  border-top: 4px solid var(--c-accent);
+  border-radius: var(--r-xl);
+  padding: clamp(2rem, 4vw, 3.5rem);
+  box-shadow: var(--sh-md);
+}
+
+/* ---- バッジ群 ---- */
+.partner__badge-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-4);
+}
+.partner__badge {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-b);
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.85rem;
+  border-radius: var(--r-full);
+  background: rgba(232,93,38,0.1);
+  color: var(--c-accent);
+  border: 1px solid rgba(232,93,38,0.25);
+}
+.partner__badge--sub {
+  background: var(--c-bg-gray);
+  color: var(--c-text-muted);
+  border-color: var(--c-border);
+}
+
+/* ---- 学校名 ---- */
+.partner__name {
+  font-size: clamp(var(--fs-2xl), 3vw, var(--fs-4xl));
+  font-weight: var(--fw-k);
+  line-height: var(--lh-snug);
+  color: var(--c-primary);
+  margin-bottom: var(--sp-4);
+  letter-spacing: -0.01em;
+}
+
+/* ---- 説明文 ---- */
+.partner__desc {
+  font-size: var(--fs-base);
+  color: var(--c-text-muted);
+  line-height: var(--lh-loose);
+  margin-bottom: var(--sp-5);
+}
+
+/* ---- 特徴リスト ---- */
+.partner__features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-6);
+}
+.partner__features li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: var(--fs-sm);
+  color: var(--c-text-md);
+  line-height: 1.5;
+}
+.partner__features li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  flex-shrink: 0;
+}
+
+/* ---- SNSボタングループ ---- */
+.partner__sns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+}
+
+/* SNSボタン共通スタイル */
+.partner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-b);
+  padding: 0.8rem 1.4rem;
+  border-radius: var(--r-full);
+  color: white;
+  white-space: nowrap;
+  transition: transform var(--tr), box-shadow var(--tr), filter var(--tr-f);
+  line-height: 1;
+}
+.partner-btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.1);
+}
+.partner-btn:active {
+  transform: translateY(-1px);
+}
+
+/* SNSボタン内アイコン */
+.partner-btn__icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* 外部リンク矢印 */
+.partner-btn__arrow {
+  font-size: 0.7em;
+  opacity: 0.65;
+  margin-left: var(--sp-1);
+  transition: transform var(--tr-f);
+}
+.partner-btn:hover .partner-btn__arrow {
+  transform: translate(2px, -2px);
+  opacity: 1;
+}
+
+/* Facebook ボタン (ブランドカラー #1877F2) */
+.partner-btn--fb {
+  background: #1877F2;
+  box-shadow: 0 3px 14px rgba(24,119,242,0.32);
+}
+.partner-btn--fb:hover {
+  box-shadow: 0 7px 22px rgba(24,119,242,0.45);
+}
+
+/* TikTok ボタン (ブランドカラー #010101) */
+.partner-btn--tt {
+  background: #010101;
+  box-shadow: 0 3px 14px rgba(0,0,0,0.28);
+}
+.partner-btn--tt:hover {
+  box-shadow: 0 7px 22px rgba(0,0,0,0.4);
+}
+
+/* ---- 右: CSS抽象ビジュアル ---- */
+.partner__visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  background: linear-gradient(145deg, #0A1F3A 0%, #0F2B4C 45%, #1B4F8A 100%);
+}
+
+/* ドットグリッド */
+.pv__grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* 同心円リング */
+.pv__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.pv__ring--lg {
+  width: 82%;
+  height: 82%;
+  border: 1px solid rgba(255,255,255,0.07);
+  animation: spin 36s linear infinite;
+}
+.pv__ring--sm {
+  width: 48%;
+  height: 48%;
+  border: 1px solid rgba(232,93,38,0.18);
+  animation: spin 20s linear infinite reverse;
+}
+
+/* 中央ロゴテキスト */
+.pv__center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+.pv__center-name {
+  display: block;
+  font-size: clamp(var(--fs-2xl), 4vw, var(--fs-4xl));
+  font-weight: var(--fw-k);
+  letter-spacing: 0.12em;
+  color: white;
+  line-height: 1;
+  text-shadow: 0 2px 24px rgba(255,255,255,0.15);
+}
+.pv__center-sub {
+  display: block;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-top: var(--sp-2);
+}
+
+/* フローティング情報タグ */
+.pv__tag {
+  position: absolute;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: var(--r-md);
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-b);
+  color: rgba(255,255,255,0.75);
+  line-height: 1.4;
+  text-align: center;
+  animation: floatCard 6s ease-in-out infinite;
+}
+.pv__tag--1 { top: 10%; right:  8%; animation-delay: 0s;  }
+.pv__tag--2 { top: 34%; right:  4%; animation-delay: 2s;  }
+.pv__tag--3 { bottom: 12%; right: 6%; animation-delay: 4s;  }
+
+/* 装飾ドット */
+.pv__dot {
+  position: absolute;
+  border-radius: 50%;
+}
+.pv__dot--1 {
+  width: 10px; height: 10px;
+  background: var(--c-accent);
+  top: 18%; left: 12%;
+  box-shadow: 0 0 14px rgba(232,93,38,0.6);
+  animation: floatCard 5s ease-in-out infinite;
+}
+.pv__dot--2 {
+  width: 7px; height: 7px;
+  background: #2563EB;
+  bottom: 22%; left: 18%;
+  box-shadow: 0 0 10px rgba(37,99,235,0.6);
+  animation: floatCard 7s ease-in-out infinite 1s;
+}
+
+/* ---- レスポンシブ ---- */
+/* タブレット (max 1024px): 縦積み */
+@media (max-width: 1024px) {
+  .partner__card {
+    grid-template-columns: 1fr;
+  }
+  .partner__visual {
+    max-width: 480px;
+    margin-inline: auto;
+  }
+}
+
+/* スマートフォン (max 640px) */
+@media (max-width: 640px) {
+  .partner-btn {
+    font-size: var(--fs-xs);
+    padding: 0.65rem 1.1rem;
+  }
+  .partner__sns {
+    flex-direction: column;
+  }
+  .partner-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+/* ▲ 変更1: ミャンマー現地パートナーセクション ここまで */
+
+/* ==========================================================
    ページトップへ戻るボタン
    ========================================================== */
 .back-to-top {
@@ -1413,8 +1715,9 @@ address { font-style: normal; }
   /* 業種: 2列 */
   .industries__grid { grid-template-columns: repeat(2, 1fr); }
 
-  /* フロー */
-  .flow__track { padding-left: 0; }
+  /* フロー: 縦並びレイアウトはスマホでも同一構造のため追加上書き不要。
+     max-width のみ縮小 */
+  .flow__track { max-width: 520px; }
 
   /* 特定技能: 縦積み */
   .tokutei__layout { grid-template-columns: 1fr; }
