@@ -158,7 +158,7 @@
       data-target 属性の数値までカウントアップする
    ========================================================== */
 (function initCountUp() {
-  const nums = document.querySelectorAll('.stats__num[data-target]');
+  const nums = document.querySelectorAll('[data-target]');
   if (!nums.length) return;
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -185,17 +185,17 @@
     requestAnimationFrame(update);
   }
 
-  const statsSection = document.querySelector('.stats');
-  if (!statsSection) return;
-
+  // 各カウンターを、画面に入ったタイミングで個別にアニメーションさせる
   const observer = new IntersectionObserver(function (entries) {
-    if (entries[0].isIntersecting) {
-      nums.forEach(animateCount);
-      observer.disconnect();
-    }
-  }, { threshold: 0.5 });
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        animateCount(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
 
-  observer.observe(statsSection);
+  nums.forEach(function (el) { observer.observe(el); });
 })();
 
 
