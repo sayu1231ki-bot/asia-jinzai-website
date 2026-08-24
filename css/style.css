@@ -361,6 +361,8 @@ address { font-style: normal; }
   height: 36px;
   padding: 4px;
   flex-shrink: 0;
+  position: relative;
+  z-index: 1002;
 }
 .header__hamburger span {
   display: block;
@@ -1817,18 +1819,29 @@ address { font-style: normal; }
   .header__nav-list { display: none; }
   .header__hamburger { display: flex; }
 
-  .header__nav.is-open .header__nav-list {
-    display: flex;
+  /* 開いたメニュー本体：ヘッダー下から画面下まで完全不透明で覆う */
+  /* 注意: .header に backdrop-filter があるため、fixed の基準が .header になる。
+     bottom:0 では高さが 0 になるので、高さを明示する。 */
+  .header__nav.is-open {
     position: fixed;
     top: var(--header-h);
     inset-inline: 0;
-    bottom: 0;
-    background: rgba(255,255,255,0.98);
+    height: calc(100vh - var(--header-h));
+    height: calc(100dvh - var(--header-h));
+    background: var(--c-bg);
+    z-index: 1001;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .header__nav.is-open .header__nav-list {
+    display: flex;
+    min-height: 100%;
+    background: var(--c-bg);
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: var(--sp-6);
-    z-index: 999;
+    padding: var(--sp-10) var(--sp-6);
   }
   .header__nav.is-open .header__nav-link {
     font-size: var(--fs-xl);
